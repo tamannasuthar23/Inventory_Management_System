@@ -1,0 +1,283 @@
+<style>
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s;
+  flex-shrink: 0;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+/* Mobile Header (Hidden on Desktop) */
+.sidebar-mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+}
+.smh-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.smh-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #06b6d4 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+}
+.smh-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+.sidebar-close-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sidebar-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Section Label */
+.nav-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #94a3b8;
+  padding: 16px 12px 6px 12px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Nav Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  min-height: 40px;
+}
+.nav-link:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  transform: translateX(2px);
+}
+.nav-link i {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+  color: #64748b;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.nav-link:hover i {
+  color: #4f46e5;
+  transform: scale(1.1);
+}
+
+/* Active State */
+.nav-link.active {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+.nav-link.active i {
+  color: #60a5fa;
+}
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* Footer shortcut in sidebar */
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafbfc;
+}
+.sidebar-footer a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.sidebar-footer a:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ====== MOBILE & TABLET DRAWER MODE ====== */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    height: 100vh;
+    height: 100dvh;
+    width: 280px;
+    max-width: 84vw;
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.35);
+  }
+  .sidebar-mobile-header {
+    display: flex;
+  }
+}
+</style>
+
+<aside class="sidebar">
+  <!-- Mobile Header with Close Button -->
+  <div class="sidebar-mobile-header">
+    <div class="smh-brand">
+      <div class="smh-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <span class="smh-title">ShopTrack</span>
+    </div>
+    <button type="button" class="sidebar-close-btn" onclick="closeMobileSidebar()" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-nav">
+
+    <!-- Dashboard -->
+    <a href="/dashboard/" class="nav-link {% if request.path == '/dashboard/' %}active{% endif %}">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>Dashboard</span>
+    </a>
+
+    <!-- Categories -->
+    <p class="nav-label"><span>Inventory Setup</span></p>
+    <a href="/categories/" class="nav-link {% if request.path == '/categories/' %}active{% endif %}">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>Categories</span>
+    </a>
+
+    <!-- Products -->
+    <p class="nav-label"><span>Catalog</span></p>
+    <a href="/products/" class="nav-link {% if request.path == '/products/' %}active{% endif %}">
+      <i class="fa-solid fa-boxes-stacked"></i>
+      <span>Products</span>
+    </a>
+    <a href="/products/add/" class="nav-link {% if request.path == '/products/add/' %}active{% endif %}">
+      <i class="fa-solid fa-circle-plus"></i>
+      <span>Add Product</span>
+    </a>
+
+    <!-- Suppliers -->
+    <p class="nav-label"><span>Vendors</span></p>
+    <a href="/suppliers/" class="nav-link {% if request.path == '/suppliers/' %}active{% endif %}">
+      <i class="fa-solid fa-truck-fast"></i>
+      <span>Suppliers</span>
+    </a>
+    <a href="/suppliers/add/" class="nav-link {% if request.path == '/suppliers/add/' %}active{% endif %}">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Add Supplier</span>
+    </a>
+
+    <!-- Purchases -->
+    <p class="nav-label"><span>Procurement</span></p>
+    <a href="/purchases/add/" class="nav-link {% if request.path == '/purchases/add/' %}active{% endif %}">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Purchase Stock</span>
+    </a>
+    <a href="/purchases/" class="nav-link {% if request.path == '/purchases/' %}active{% endif %}">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Purchase History</span>
+    </a>
+
+    <!-- Sales -->
+    <p class="nav-label"><span>Point of Sale</span></p>
+    <a href="/sales/add/" class="nav-link {% if request.path == '/sales/add/' %}active{% endif %}">
+      <i class="fa-solid fa-cash-register"></i>
+      <span>Sales Entry (POS)</span>
+    </a>
+    <a href="/sales/" class="nav-link {% if request.path == '/sales/' %}active{% endif %}">
+      <i class="fa-solid fa-receipt"></i>
+      <span>Sales History</span>
+    </a>
+
+    <!-- Reports -->
+    <p class="nav-label"><span>Intelligence</span></p>
+    <a href="/reports/" class="nav-link {% if request.path == '/reports/' %}active{% endif %}">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span>Reports &amp; Analytics</span>
+    </a>
+
+  </div>
+
+  <div class="sidebar-footer">
+    <a href="/settings/">
+      <i class="fa-solid fa-sliders"></i>
+      <span>Store Settings</span>
+    </a>
+  </div>
+</aside>

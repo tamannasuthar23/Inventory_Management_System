@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.pos-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.page-header-text h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+.page-header-text p {
+    color: #64748b;
+    margin-top: 4px;
+    font-size: 14px;
+}
+.shop-type-badge {
+    font-size: 11.5px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* MAIN FORM CARD */
+.form-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+    padding: 32px;
+}
+
+.section-block {
+    margin-bottom: 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid #f1f5f9;
+    background: #f8fafc;
+    padding: 24px;
+}
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-title i {
+    color: #10b981;
+    background: #ffffff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border: 1px solid #e2e8f0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 24px;
+}
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #334155;
+}
+.form-group select, .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: #0f172a;
+    transition: var(--transition);
+    outline: none;
+}
+.form-group select:focus, .form-group input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.btn-add-item {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 11px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+.btn-add-item:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+}
+
+/* CART SUMMARY TABLE */
+.cart-summary-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-top: 10px;
+    margin-bottom: 24px;
+}
+.cart-table-header {
+    padding: 16px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cart-table-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#cart_table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+#cart_table th {
+    padding: 12px 20px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+}
+#cart_table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13.5px;
+    color: #334155;
+    vertical-align: middle;
+}
+#cart_table tr:last-child td {
+    border-bottom: none;
+}
+
+/* TOTAL CARD */
+.total-banner {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #ecfdf5;
+    border-radius: var(--radius-md);
+    border: 1px solid #a7f3d0;
+}
+.total-banner-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.total-banner-val {
+    font-size: 28px;
+    font-weight: 800;
+    color: #065f46;
+}
+
+/* RECORD BUTTON */
+.btn-primary {
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+    background: #1e293b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.trash-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #ef4444;
+    border: 1px solid #fee2e2;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: var(--transition);
+}
+.trash-btn:hover {
+    background: #fee2e2;
+    transform: translateY(-1px);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+    .pos-container {
+        gap: 20px;
+    }
+    .page-header-text h1 {
+        font-size: clamp(20px, 5vw, 24px);
+    }
+}
+
+@media (max-width: 640px) {
+    .form-card {
+        padding: 20px 16px;
+    }
+    .section-block {
+        padding: 16px 14px;
+        margin-bottom: 20px;
+    }
+    .form-row {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .btn-add-item {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+    .total-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 16px;
+    }
+    .total-banner-val {
+        font-size: 24px;
+    }
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 12px 18px;
+    }
+    #cart_table th, #cart_table td {
+        padding: 10px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 360px) {
+    .form-card {
+        padding: 16px 12px;
+    }
+    .section-block {
+        padding: 14px 10px;
+    }
+}
+</style>
+
+<div class="pos-container">
+    <!-- PAGE HEADER -->
+    <div class="page-header-row">
+        <div class="page-header-text">
+            <h1>Point of Sale (POS)</h1>
+            <p>Process retail transactions, deduct inventory and issue customer sales receipts</p>
+        </div>
+        <span class="shop-type-badge"><i class="fa-solid fa-store"></i> {{ store_set.get_shop_type_display }}</span>
+    </div>
+
+    <div class="form-card">
+        <!-- ADD ITEM SECTION -->
+        <div class="section-block">
+            <div class="section-title">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add Item to Customer Basket</span>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Select Product</label>
+                    <select id="product_select">
+                        <option value="" data-price="0" data-name="">Select product...</option>
+                        {% for p in products %}
+                        <option value="{{ p.id }}" data-price="{{ p.selling_price }}" data-name="{{ p.name }} {% if p.unit %}({{ p.unit }}){% endif %}">
+                            {{ p.name }} {% if p.unit %}({{ p.unit }}){% endif %} (Stock: {{ p.opening_stock }}) - {{ store_set.currency_symbol }}{{ p.selling_price }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    {% if store_set.shop_type == 'GROCERY' %}
+                    <label>Total Weight / Quantity Sold</label>
+                    {% elif store_set.shop_type == 'ELECTRONICS' %}
+                    <label>Total Units Sold</label>
+                    {% else %}
+                    <label>Quantity</label>
+                    {% endif %}
+                    <input type="number" id="quantity_input" value="1" min="1">
+                </div>
+            </div>
+            <button type="button" class="btn-add-item" onclick="addToCart()">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add to Cart</span>
+            </button>
+        </div>
+
+        <!-- CART SUMMARY TABLE -->
+        <div class="cart-summary-card">
+            <div class="cart-table-header">
+                <i class="fa-solid fa-bag-shopping" style="color:#10b981;"></i>
+                <h3>Cart Line Items</h3>
+            </div>
+            <div class="table-responsive">
+                <table id="cart_table">
+                    <thead>
+                        <tr>
+                            <th>Product Description</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Line Total</th>
+                            <th style="width:60px; text-align:center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart_body">
+                        <tr><td colspan="5" style="text-align:center; padding:28px; color:#94a3b8;">Customer cart is empty</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GRAND TOTAL BANNER -->
+        <div class="total-banner">
+            <span class="total-banner-label">Cart Grand Total:</span>
+            <span class="total-banner-val">{{ store_set.currency_symbol }}<span id="grand_total">0.00</span></span>
+        </div>
+
+        <!-- CHECKOUT FORM -->
+        <form method="POST" id="checkout_form" style="margin-top:28px; border-top:1px solid #f1f5f9; padding-top:24px;">
+            {% csrf_token %}
+            <input type="hidden" name="cart_items" id="cart_items_input">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Customer Name (Optional)</label>
+                    <input type="text" name="customer_name" placeholder="Walk-in Customer">
+                </div>
+                <div class="form-group">
+                    <label>Sale Transaction Date <span style="color:#ef4444">*</span></label>
+                    <input type="date" name="date" value="{{ today }}" required>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px; display:flex; justify-content:flex-end;">
+                <button type="button" class="btn-primary" onclick="submitCheckout()">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Complete Sale &amp; Record</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+
+    function addToCart() {
+        const select = document.getElementById('product_select');
+        const qtyInput = document.getElementById('quantity_input');
+        
+        if(select.selectedIndex <= 0) return alert("Select a product");
+        
+        const option = select.options[select.selectedIndex];
+        const id = option.value;
+        const name = option.getAttribute('data-name');
+        const price = parseFloat(option.getAttribute('data-price'));
+        const qty = parseInt(qtyInput.value);
+
+        if(qty <= 0) return alert("Quantity must be at least 1");
+
+        // Check if already in cart
+        const existing = cart.find(i => i.product_id === id);
+        if(existing) {
+            existing.quantity += qty;
+        } else {
+            cart.push({ product_id: id, name, price, quantity: qty });
+        }
+        
+        // Reset inputs
+        select.selectedIndex = 0;
+        qtyInput.value = 1;
+
+        renderCart();
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        renderCart();
+    }
+
+    function renderCart() {
+        const tbody = document.getElementById('cart_body');
+        const totalEl = document.getElementById('grand_total');
+        
+        if(cart.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:28px; color:#94a3b8;">Customer cart is empty</td></tr>';
+            totalEl.innerText = '0.00';
+            return;
+        }
+
+        let html = '';
+        let grandTotal = 0;
+
+        cart.forEach((item, index) => {
+            const lineTotal = item.price * item.quantity;
+            grandTotal += lineTotal;
+            html += `<tr>
+                <td style="font-weight:600; color:#0f172a;">${item.name}</td>
+                <td style="color:#475569;">{{ store_set.currency_symbol }}${item.price.toFixed(2)}</td>
+                <td><span style="background:#f1f5f9; padding:3px 10px; border-radius:6px; font-weight:700; color:#0f172a;">${item.quantity}</span></td>
+                <td style="font-weight:700; color:#0f172a;">{{ store_set.currency_symbol }}${lineTotal.toFixed(2)}</td>
+                <td style="text-align:center;"><button type="button" class="trash-btn" onclick="removeFromCart(${index})" title="Remove Line"><i class="fa fa-trash"></i></button></td>
+            </tr>`;
+        });
+
+        tbody.innerHTML = html;
+        totalEl.innerText = grandTotal.toFixed(2);
+    }
+
+    function submitCheckout() {
+        if(cart.length === 0) {
+            return alert("Add items to your cart first!");
+        }
+        document.getElementById('cart_items_input').value = JSON.stringify(cart);
+        document.getElementById('checkout_form').submit();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,496 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.reports-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* HEADER & FILTER BAR */
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.report-title h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+.report-title p {
+    color: #64748b;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.filter-bar {
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    display: inline-flex;
+    gap: 2px;
+}
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #475569;
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+.filter-btn:hover {
+    color: #0f172a;
+}
+.filter-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* STATS CARDS */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: #cbd5e1;
+}
+
+.stat-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.stat-card h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: var(--transition);
+}
+.stat-card:hover .icon-box {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.revenue-icon { background: #eff6ff; color: #3b82f6; border: 1px solid #dbeafe; }
+.profit-icon  { background: #ecfdf5; color: #10b981; border: 1px solid #d1fae5; }
+.orders-icon  { background: #fdf4ff; color: #c026d3; border: 1px solid #fae8ff; }
+
+.stat-card .value {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+.stat-card .trend {
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 2-COLUMN GRID */
+.report-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 24px;
+}
+@media (max-width: 1024px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.box-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.box-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+}
+.box-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.box-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.modern-table th {
+    padding: 12px 20px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.modern-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13.5px;
+    color: #334155;
+    vertical-align: middle;
+}
+.modern-table tr:last-child td {
+    border-bottom: none;
+}
+.modern-table tbody tr {
+    transition: background 0.15s ease;
+}
+.modern-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.product-info-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.product-info-cell .p-name {
+    font-weight: 700;
+    color: #0f172a;
+}
+.product-info-cell .p-sku {
+    font-size: 11.5px;
+    color: #94a3b8;
+    font-family: monospace;
+}
+
+/* BADGES */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.badge-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.badge-danger  { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.badge-warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+.rank-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-right: 8px;
+}
+.rank-1 { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.rank-2 { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.rank-3 { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+
+.restock-btn {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.restock-btn:hover {
+    background: #dbeafe;
+    color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+    .reports-wrapper {
+        gap: 20px;
+    }
+    .report-title h1 {
+        font-size: clamp(20px, 5vw, 24px);
+    }
+    .stat-card {
+        padding: 18px;
+    }
+    .stat-card .value {
+        font-size: 26px;
+    }
+    .modern-table th, .modern-table td {
+        padding: 12px 16px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .report-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .filter-bar {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        padding: 4px;
+        box-sizing: border-box;
+    }
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 520px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .box-header {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .stat-card {
+        padding: 16px 14px;
+    }
+    .stat-card .value {
+        font-size: 24px;
+    }
+}
+</style>
+
+<div class="reports-wrapper">
+    
+    <!-- HEADER & PERIOD FILTER -->
+    <div class="report-header">
+        <div class="report-title">
+            <h1>Reports &amp; Analytics</h1>
+            <p>Track business health, inventory turnover, and earnings insights</p>
+        </div>
+        
+        <div class="filter-bar">
+            <a href="?period=day" class="filter-btn {% if current_period == 'day' %}active{% endif %}">Today</a>
+            <a href="?period=week" class="filter-btn {% if current_period == 'week' %}active{% endif %}">Week</a>
+            <a href="?period=month" class="filter-btn {% if current_period == 'month' %}active{% endif %}">Month</a>
+            <a href="?period=year" class="filter-btn {% if current_period == 'year' %}active{% endif %}">Year</a>
+            <a href="?period=all" class="filter-btn {% if current_period == 'all' %}active{% endif %}">All Time</a>
+        </div>
+    </div>
+
+    <!-- STATS OVERVIEW CARDS -->
+    <div class="stats-container">
+        <!-- Revenue Card -->
+        <div class="stat-card">
+            <div class="stat-top-row">
+                <h3>Total Revenue</h3>
+                <div class="icon-box revenue-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+            <div class="value">{{ store_set.currency_symbol }}{{ total_revenue }}</div>
+            <div class="trend" style="color: #2563eb;">
+                <i class="fas fa-chart-line"></i> Total gross sales amount
+            </div>
+        </div>
+
+        <!-- Profit Card -->
+        <div class="stat-card">
+            <div class="stat-top-row">
+                <h3>Net Margin Profit</h3>
+                <div class="icon-box profit-icon">
+                    <i class="fas fa-hand-holding-dollar"></i>
+                </div>
+            </div>
+            <div class="value" style="color: #059669;">{{ store_set.currency_symbol }}{{ total_profit }}</div>
+            <div class="trend" style="color: #059669;">
+                <i class="fas fa-arrow-trend-up"></i> Total profit after cost deduction
+            </div>
+        </div>
+
+        <!-- Orders Card -->
+        <div class="stat-card">
+            <div class="stat-top-row">
+                <h3>Completed Orders</h3>
+                <div class="icon-box orders-icon">
+                    <i class="fas fa-bag-shopping"></i>
+                </div>
+            </div>
+            <div class="value">{{ total_orders }}</div>
+            <div class="trend" style="color: #9333ea;">
+                <i class="fas fa-receipt"></i> Processed retail transactions
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORT GRIDS: BEST SELLERS & ALERTS -->
+    <div class="report-grid">
+        <!-- BEST SELLERS -->
+        <div class="box-card">
+            <div class="box-header">
+                <h3><i class="fas fa-crown" style="color: #f59e0b;"></i> Best Selling Products</h3>
+                <span class="badge badge-warning">Top Performers</span>
+            </div>
+            <div class="box-body">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Rank &amp; Product</th>
+                            <th>Volume Sold</th>
+                            <th>Revenue</th>
+                            <th>Net Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in best_sellers %}
+                        <tr>
+                            <td>
+                                <div style="display:flex; align-items:center;">
+                                    {% if forloop.counter == 1 %}
+                                    <span class="rank-badge rank-1">1</span>
+                                    {% elif forloop.counter == 2 %}
+                                    <span class="rank-badge rank-2">2</span>
+                                    {% elif forloop.counter == 3 %}
+                                    <span class="rank-badge rank-3">3</span>
+                                    {% else %}
+                                    <span class="rank-badge" style="background:#f8fafc; color:#64748b; border:1px solid #e2e8f0;">{{ forloop.counter }}</span>
+                                    {% endif %}
+                                    <div class="product-info-cell">
+                                        <span class="p-name">{{ item.product__name }}</span>
+                                        <span class="p-sku">{{ item.product__sku }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-success"><i class="fa-solid fa-arrow-up"></i> {{ item.total_quantity_sold }} sold</span></td>
+                            <td><strong style="color:#0f172a;">{{ store_set.currency_symbol }}{{ item.total_revenue }}</strong></td>
+                            <td style="color: #059669; font-weight: 700;">+{{ store_set.currency_symbol }}{{ item.total_profit }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 48px 20px; color: #94a3b8;">
+                                <i class="fas fa-folder-open" style="display: block; font-size: 28px; margin-bottom: 8px; color:#cbd5e1;"></i>
+                                No sales data found for this selected period.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- LOW STOCK -->
+        <div class="box-card">
+            <div class="box-header">
+                <h3><i class="fas fa-triangle-exclamation" style="color: #ef4444;"></i> Inventory Alerts</h3>
+            </div>
+            <div class="box-body">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Stock</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in low_stock_products %}
+                        <tr>
+                            <td>
+                                <div class="product-info-cell">
+                                    <span class="p-name">{{ product.name }}</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-danger"><i class="fa-solid fa-bell"></i> {{ product.opening_stock }} left</span></td>
+                            <td>
+                                <a href="/purchases/add/" class="restock-btn">
+                                    <i class="fa-solid fa-cart-plus"></i> Restock
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; padding: 48px 20px; color: #059669;">
+                                <i class="fas fa-circle-check" style="display: block; font-size: 28px; margin-bottom: 8px;"></i>
+                                All catalog inventory levels healthy!
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

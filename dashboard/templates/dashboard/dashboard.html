@@ -1,0 +1,605 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* DASHBOARD WRAPPER */
+    .dashboard-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    /* TOP BANNER / WELCOME */
+    .welcome-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+        border-radius: var(--radius-xl);
+        padding: 28px 32px;
+        color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+    .welcome-banner::after {
+        content: '';
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    .welcome-text h1 {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+    }
+    .welcome-text p {
+        font-size: 14px;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .quick-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        z-index: 2;
+    }
+    .qa-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    .qa-primary {
+        background: #ffffff;
+        color: #0f172a;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .qa-primary:hover {
+        background: #f8fafc;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .qa-secondary {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+    }
+    .qa-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        transition: var(--transition);
+        overflow: hidden;
+    }
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+        border-color: #cbd5e1;
+    }
+    .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+    .stat-title {
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .icon-placeholder {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: var(--transition);
+    }
+    .stat-card:hover .icon-placeholder {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    .icon-blue   { background: #eff6ff; color: #3b82f6; border: 1px solid #dbeafe; }
+    .icon-purple { background: #f5f3ff; color: #8b5cf6; border: 1px solid #ede9fe; }
+    .icon-orange { background: #fff7ed; color: #f59e0b; border: 1px solid #ffedd5; }
+    .icon-green  { background: #ecfdf5; color: #10b981; border: 1px solid #d1fae5; }
+
+    .stat-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .stat-bottom .value {
+        font-size: 30px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.8px;
+        line-height: 1.1;
+    }
+    .stat-subtext {
+        font-size: 12.5px;
+        color: #94a3b8;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* RECENT PRODUCTS SECTION */
+    .content-box {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        border: 1px solid #e2e8f0;
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .box-header {
+        padding: 20px 26px;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #ffffff;
+    }
+    .box-header-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .box-header-icon {
+        width: 32px;
+        height: 32px;
+        background: #f1f5f9;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #475569;
+        font-size: 14px;
+    }
+    .box-header h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+    }
+    .box-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #4f46e5;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 6px 14px;
+        border-radius: 8px;
+        background: #eef2ff;
+        transition: var(--transition);
+    }
+    .box-link:hover {
+        background: #e0e7ff;
+        color: #3730a3;
+        transform: translateX(2px);
+    }
+
+    /* MODERN TABLE STYLES */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+    .m-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .m-table th {
+        padding: 14px 26px;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        font-weight: 700;
+        border-bottom: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+
+    .m-table td {
+        padding: 16px 26px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 13.5px;
+        color: #334155;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .m-table tbody tr {
+        transition: background 0.15s ease;
+    }
+    .m-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .m-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .product-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .product-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #475569;
+        font-weight: 700;
+        font-size: 13px;
+        border: 1px solid #cbd5e1;
+    }
+
+    /* BADGES */
+    .badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .bg-green {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+    }
+    .bg-red {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+    .bg-blue {
+        background: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+    }
+
+    /* EMPTY STATE */
+    .empty-state-box {
+        padding: 64px 32px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+    .empty-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        color: #94a3b8;
+    }
+    .empty-state-box h4 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+    .empty-state-box p {
+        font-size: 14px;
+        color: #64748b;
+        max-width: 400px;
+        margin: 0;
+    }
+    .empty-btn {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: var(--transition);
+        margin-top: 8px;
+    }
+    .empty-btn:hover {
+        background: #1e293b;
+        transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 768px) {
+        .dashboard-wrapper {
+            gap: 20px;
+        }
+        .welcome-banner {
+            padding: 22px 20px;
+        }
+        .stat-card {
+            padding: 18px;
+        }
+        .stat-bottom .value {
+            font-size: 26px;
+        }
+        .box-header {
+            padding: 16px 20px;
+        }
+        .m-table th, .m-table td {
+            padding: 12px 18px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .welcome-banner {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+        }
+        .welcome-text h1 {
+            font-size: clamp(19px, 5vw, 22px);
+        }
+        .quick-actions {
+            flex-direction: column;
+            width: 100%;
+            gap: 8px;
+        }
+        .qa-btn {
+            width: 100%;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 11px 16px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .box-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            padding: 16px;
+        }
+        .box-link {
+            width: 100%;
+            justify-content: center;
+            box-sizing: border-box;
+            padding: 9px 14px;
+        }
+        .empty-state-box {
+            padding: 40px 16px;
+        }
+        .m-table th, .m-table td {
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .welcome-banner {
+            padding: 18px 14px;
+        }
+        .stat-card {
+            padding: 16px 14px;
+        }
+        .stat-bottom .value {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<div class="dashboard-wrapper">
+
+    <!-- WELCOME & QUICK ACTION BANNER -->
+    <div class="welcome-banner">
+        <div class="welcome-text">
+            <h1>Welcome to {{ store_set.shop_name }}</h1>
+            <p><i class="fa-regular fa-calendar-check"></i> Real-time inventory overview &bull; {{ store_set.get_shop_type_display }}</p>
+        </div>
+        <div class="quick-actions">
+            <a href="/sales/add/" class="qa-btn qa-primary">
+                <i class="fa-solid fa-cash-register"></i> New Sale
+            </a>
+            <a href="/purchases/add/" class="qa-btn qa-secondary">
+                <i class="fa-solid fa-cart-shopping"></i> Purchase Stock
+            </a>
+            <a href="/products/add/" class="qa-btn qa-secondary">
+                <i class="fa-solid fa-plus"></i> Add Product
+            </a>
+        </div>
+    </div>
+    
+    <!-- STATS -->
+    <div class="stats-grid">
+        <!-- Products -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Total Products</span>
+                <div class="icon-placeholder icon-blue">
+                    <i class="fas fa-boxes-stacked"></i>
+                </div>
+            </div>
+            <div class="stat-bottom">
+                <div class="value">{{ total_products }}</div>
+                <div class="stat-subtext"><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> Catalog items</div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Categories</span>
+                <div class="icon-placeholder icon-purple">
+                    <i class="fas fa-tags"></i>
+                </div>
+            </div>
+            <div class="stat-bottom">
+                <div class="value">{{ total_categories }}</div>
+                <div class="stat-subtext"><i class="fa-solid fa-layer-group" style="color:#8b5cf6;"></i> Structured groups</div>
+            </div>
+        </div>
+
+        <!-- Low Stock -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Low Stock Alert</span>
+                <div class="icon-placeholder icon-orange">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+            </div>
+            <div class="stat-bottom">
+                <div class="value" {% if low_stock > 0 %}style="color:#ea580c;"{% endif %}>{{ low_stock }}</div>
+                <div class="stat-subtext">
+                    {% if low_stock > 0 %}
+                    <span style="color:#ea580c; font-weight:600;"><i class="fa-solid fa-bell"></i> Needs restock</span>
+                    {% else %}
+                    <span style="color:#10b981; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Stock levels healthy</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Today Revenue -->
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-title">Today's Revenue</span>
+                <div class="icon-placeholder icon-green">
+                    <i class="fas fa-coins"></i>
+                </div>
+            </div>
+            <div class="stat-bottom">
+                <div class="value" style="color:#059669;">{{ store_set.currency_symbol }}{{ today_revenue }}</div>
+                <div class="stat-subtext"><i class="fa-solid fa-arrow-trend-up" style="color:#10b981;"></i> Gross earnings today</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT PRODUCTS -->
+    <div class="content-box">
+        <div class="box-header">
+            <div class="box-header-title">
+                <div class="box-header-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <h3>Recently Added Products</h3>
+            </div>
+            <a href="/products/" class="box-link">
+                <span>View Full Catalog</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        {% if total_products == 0 %}
+        <div class="empty-state-box">
+            <div class="empty-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+            <h4>No products found in catalog</h4>
+            <p>Get started by setting up categories, and then add your initial stock offerings.</p>
+            <a href="/categories/" class="empty-btn">
+                <i class="fa-solid fa-folder-plus"></i> Create First Category
+            </a>
+        </div>
+        {% else %}
+        <div class="table-container">
+            <table class="m-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Brand</th>
+                        <th>Category</th>
+                        <th>Stock Status</th>
+                        <th>Selling Price</th>
+                        <th>Warranty / Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products|slice:":10" %}
+                    <tr>
+                        <td>
+                            <div class="product-name-cell">
+                                <div class="product-avatar">{{ product.name|slice:":1"|upper }}</div>
+                                <span style="font-weight: 700; color: #0f172a;">{{ product.name }}</span>
+                            </div>
+                        </td>
+                        <td><span style="color: #475569; font-weight: 500;">{{ product.brand|default:"-" }}</span></td>
+                        <td><span class="badge bg-blue"><i class="fa-solid fa-tag"></i> {{ product.category.name }}</span></td>
+                        <td>
+                            {% if product.opening_stock <= 5 %}
+                            <span class="badge bg-red" title="Low inventory level">
+                                <i class="fa-solid fa-circle-exclamation"></i> {{ product.opening_stock }} in stock
+                            </span>
+                            {% else %}
+                            <span class="badge bg-green">
+                                <i class="fa-solid fa-circle-check"></i> {{ product.opening_stock }} in stock
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td style="font-weight: 800; color: #0f172a;">{{ store_set.currency_symbol }}{{ product.selling_price }}</td>
+                        <td><span style="color: #64748b;">{{ product.warranty|default:"-" }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

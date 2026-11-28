@@ -1,0 +1,554 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.supplier-list-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.page-header-text h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+.page-header-text p {
+  color: #64748b;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  max-width: 650px;
+  justify-content: flex-end;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+  min-width: 260px;
+}
+.search-box input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 13.5px;
+  color: #0f172a;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  box-sizing: border-box;
+}
+.search-box input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 14px;
+}
+.search-box form {
+  display: block;
+  margin: 0;
+}
+
+.add-supplier-btn {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.add-supplier-btn:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+
+/* TABLE CARD */
+.table-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+.supplier-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.supplier-table th {
+  padding: 14px 22px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.supplier-table td {
+  padding: 16px 22px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13.5px;
+  color: #334155;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.supplier-table tbody tr {
+  transition: background 0.15s ease;
+}
+.supplier-table tbody tr:hover {
+  background: #f8fafc;
+}
+.supplier-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* SUPPLIER AVATAR & CELL */
+.supplier-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.supplier-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid #cbd5e1;
+}
+
+/* BADGES */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.bg-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* ACTION BUTTONS */
+.action-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.action-edit {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #dbeafe;
+}
+.action-edit:hover {
+  background: #dbeafe;
+  transform: translateY(-1px);
+}
+.action-delete {
+  background: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+}
+.action-delete:hover {
+  background: #fee2e2;
+  transform: translateY(-1px);
+}
+
+/* EMPTY STATE */
+.empty-message {
+  padding: 64px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.empty-message i {
+  font-size: 44px;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+.empty-message h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+.empty-message p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+.empty-message a {
+  color: #4f46e5;
+  font-weight: 700;
+  text-decoration: none;
+}
+.empty-message a:hover {
+  text-decoration: underline;
+}
+
+/* DELETE MODAL */
+.delete-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: modalFadeIn 0.2s ease;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.delete-modal {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  width: 420px;
+  max-width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  animation: modalSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-alert-icon {
+  width: 54px;
+  height: 54px;
+  background: #fef2f2;
+  color: #ef4444;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 18px auto;
+  border: 1px solid #fee2e2;
+}
+.delete-modal h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.delete-modal p {
+  margin: 0 0 24px 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.delete-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.delete-modal button {
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.delete-modal .btn-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+.delete-modal .btn-cancel:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.delete-modal .btn-delete {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+.delete-modal .btn-delete:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+  .supplier-list-wrapper {
+    gap: 20px;
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .page-header-text h1 {
+    font-size: clamp(20px, 5vw, 24px);
+  }
+  .header-controls {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    gap: 10px;
+  }
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .add-supplier-btn {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 12px 18px;
+  }
+  .supplier-table th, .supplier-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .delete-modal {
+    padding: 24px 18px;
+    width: 92%;
+  }
+  .delete-modal-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .delete-modal button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .empty-message {
+    padding: 40px 16px;
+  }
+}
+</style>
+
+<div class="supplier-list-wrapper">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>Supplier Directory</h1>
+      <p>Manage vendors, supply chain contacts, and trade partners</p>
+    </div>
+
+    <div class="header-controls">
+      <div class="search-box">
+        <form method="get" action="{% url 'supplier_list' %}">
+          <i class="fa fa-search"></i>
+          <input type="text" name="q" placeholder="Search name or category..." value="{{ search_query }}">
+        </form>
+      </div>
+
+      <a href="{% url 'add_supplier' %}" class="add-supplier-btn">
+        <i class="fa fa-user-plus"></i>
+        <span>Add Supplier</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SUPPLIER TABLE -->
+  <div class="table-card">
+    {% if suppliers %}
+      <div class="table-responsive">
+        <table class="supplier-table">
+          <thead>
+            <tr>
+              <th>Vendor Name</th>
+              <th>Contact Email</th>
+              <th>Phone Number</th>
+              <th>Product Categories</th>
+              <th>Office Address</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for supplier in suppliers %}
+            <tr>
+              <td>
+                <div class="supplier-name-cell">
+                  <div class="supplier-avatar">{{ supplier.name|slice:":1"|upper }}</div>
+                  <span style="font-weight: 700; color: #0f172a;">{{ supplier.name }}</span>
+                </div>
+              </td>
+              <td>
+                <a href="mailto:{{ supplier.contact_email }}" style="color:#2563eb; text-decoration:none; font-weight:500;">
+                  <i class="fa-regular fa-envelope" style="margin-right:4px;"></i> {{ supplier.contact_email }}
+                </a>
+              </td>
+              <td>
+                <span style="color:#475569; font-weight:500;">
+                  <i class="fa-solid fa-phone" style="font-size:11px; color:#94a3b8; margin-right:4px;"></i> {{ supplier.phone_number }}
+                </span>
+              </td>
+              <td><span class="badge bg-blue"><i class="fa-solid fa-layer-group"></i> {{ supplier.product_types|default:"All Categories" }}</span></td>
+              <td><span style="color: #64748b;">{{ supplier.address|default:"-" }}</span></td>
+              <td>
+                <div class="action-cell">
+                  <a href="/suppliers/edit/{{ supplier.id }}/" class="action-btn action-edit" title="Edit Supplier">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </a>
+                  <button type="button" class="action-btn action-delete delete-btn" data-id="{{ supplier.id }}" data-name="{{ supplier.name|escapejs }}" title="Delete Supplier">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    {% else %}
+      <div class="empty-message">
+        <i class="fa-solid fa-truck-ramp-box"></i>
+        <h3>No suppliers registered</h3>
+        {% if search_query %}
+          <p>No results matching "{{ search_query }}". <a href="{% url 'supplier_list' %}">Clear search</a></p>
+        {% else %}
+          <p>You haven't added any suppliers yet. <a href="{% url 'add_supplier' %}">Add your first supplier</a></p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal-bg" class="delete-modal-bg">
+    <div class="delete-modal">
+      <div class="modal-alert-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3>Delete Supplier?</h3>
+      <p>Are you sure you want to permanently remove "<strong id="supplier-name" style="color:#0f172a;"></strong>"? This action cannot be undone.</p>
+      <div class="delete-modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn-delete" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden form for delete submission -->
+  <form id="delete-form" method="post" style="display:none;">
+    {% csrf_token %}
+    <input type="hidden" name="delete_supplier_id" id="delete-supplier-id">
+  </form>
+</div>
+
+<script>
+let supplierToDelete = null;
+
+document.querySelectorAll('.delete-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    openDeleteModal(this.dataset.id, this.dataset.name);
+  });
+});
+
+function openDeleteModal(supplierId, supplierName) {
+  supplierToDelete = supplierId;
+  document.getElementById('supplier-name').textContent = supplierName;
+  document.getElementById('delete-modal-bg').style.display = 'flex';
+}
+
+function closeDeleteModal() {
+  document.getElementById('delete-modal-bg').style.display = 'none';
+  supplierToDelete = null;
+}
+
+function confirmDelete() {
+  if (supplierToDelete) {
+    document.getElementById('delete-supplier-id').value = supplierToDelete;
+    document.getElementById('delete-form').submit();
+  }
+}
+
+// Close modal when clicking outside
+document.getElementById('delete-modal-bg').addEventListener('click', function(event) {
+  if (event.target === this) {
+    closeDeleteModal();
+  }
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape' && document.getElementById('delete-modal-bg').style.display === 'flex') {
+    closeDeleteModal();
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,340 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Login - ShopTrack</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html, body {
+      background: #090d16;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 24px 16px;
+    }
+
+    /* Ambient Lighting */
+    .glow-1 {
+      position: absolute;
+      top: 15%;
+      left: 20%;
+      width: min(450px, 90vw);
+      height: min(450px, 90vw);
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.28) 0%, transparent 70%);
+      filter: blur(80px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .glow-2 {
+      position: absolute;
+      bottom: 10%;
+      right: 20%;
+      width: min(450px, 90vw);
+      height: min(450px, 90vw);
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+      filter: blur(80px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Card */
+    .login-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 36px;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      position: relative;
+      z-index: 10;
+      animation: cardAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 19px;
+      color: #ffffff;
+      letter-spacing: -0.4px;
+      text-decoration: none;
+    }
+    .logo-box {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #06b6d4 100%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      flex-shrink: 0;
+    }
+    .register-link {
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .register-link:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Title */
+    .title {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .title h2 {
+      font-size: clamp(20px, 5vw, 24px);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .title p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* Form */
+    form {
+      margin-top: 20px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .input-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.6);
+      color: #ffffff;
+      transition: all 0.2s;
+      outline: none;
+      box-sizing: border-box;
+    }
+    input:focus {
+      border-color: #6366f1;
+      background: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+    }
+    input::placeholder {
+      color: #64748b;
+    }
+
+    /* Forgot */
+    .forgot {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .forgot a {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #94a3b8;
+      transition: color 0.15s;
+    }
+    .forgot a:hover {
+      color: #38bdf8;
+    }
+
+    /* Button */
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px;
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.55);
+      background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: #94a3b8;
+    }
+    .footer a {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Messages */
+    .messages p {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+      }
+      .logo {
+        font-size: 17px;
+      }
+      .logo-box {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ambient glows -->
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="login-card">
+    <div class="header">
+      <a href="/" class="logo">
+        <div class="logo-box"><i class="fa-solid fa-layer-group"></i></div>
+        ShopTrack
+      </a>
+      <a href="/register/" class="register-link">Register</a>
+    </div>
+
+    <div class="title">
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your inventory workspace</p>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+      <p class="{% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Email Address</label>
+      <div class="input-group">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" name="email" placeholder="name@company.com" required autocomplete="email">
+      </div>
+
+      <label>Password</label>
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+
+      <div class="forgot">
+        <a href="/forget-password/">Forgot Password?</a>
+      </div>
+
+      <button type="submit">
+        <span>Sign In to ShopTrack</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div class="footer">
+      Don't have an account? <a href="/register/">Create Account</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "venvPath": "c:/Users/Jaimin Prajapati",
+  "venv": "ENV_1",
+  "extraPaths": [
+    "c:/Users/Jaimin Prajapati/ENV_1/Inventory_Management_System"
+  ],
+  "typeCheckingMode": "off"
+}

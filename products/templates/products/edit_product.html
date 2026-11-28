@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.form-page-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.back-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.back-circle-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  transform: translateX(-2px);
+}
+.page-title h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+}
+.shop-type-badge {
+  font-size: 11.5px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* MAIN FORM CARD */
+.form-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #e2e8f0;
+  padding: 32px;
+}
+
+.form-section {
+  margin-bottom: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid #f1f5f9;
+  background: #f8fafc;
+  padding: 24px;
+}
+.form-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.form-section-title i {
+  color: #4f46e5;
+  background: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border: 1px solid #e2e8f0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+}
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.grid-2 .full {
+  grid-column: 1 / -1;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #334155;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  transition: var(--transition);
+  box-sizing: border-box;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+.btn-submit {
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #0f172a;
+  color: #ffffff;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.btn-submit:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+.btn-secondary {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  background: #ffffff;
+  color: #475569;
+  text-decoration: none;
+  display: inline-block;
+  transition: var(--transition);
+}
+.btn-secondary:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.info-text {
+  font-size: 12.5px;
+  color: #94a3b8;
+  margin-top: 14px;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+  .form-page-container {
+    gap: 20px;
+  }
+  .page-title h1 {
+    font-size: clamp(19px, 5vw, 22px);
+  }
+}
+
+@media (max-width: 640px) {
+  .form-card {
+    padding: 20px 16px;
+  }
+  .form-section {
+    padding: 16px 14px;
+    margin-bottom: 20px;
+  }
+  .grid-2 {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .btn-submit, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .form-card {
+    padding: 16px 12px;
+  }
+  .form-section {
+    padding: 14px 10px;
+  }
+}
+</style>
+
+<div class="form-page-container">
+  <!-- PAGE HEADER -->
+  <div class="page-header-row">
+    <div class="header-left">
+      <a href="/products/" class="back-circle-btn" title="Back to Products">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="page-title">
+        <h1>Edit Product</h1>
+      </div>
+    </div>
+    <span class="shop-type-badge"><i class="fa-solid fa-store"></i> {{ store_set.get_shop_type_display }}</span>
+  </div>
+
+  <div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- PRODUCT INFORMATION -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <i class="fa-solid fa-box"></i>
+          <span>Product Information</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-field">
+            <label for="product_name">Product Name *</label>
+            <input type="text" id="product_name" name="product_name" value="{{ product.name }}" required>
+          </div>
+          <div class="form-field">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="">Select category</option>
+              {% for category in categories %}
+              <option value="{{ category.id }}" {% if category.id == product.category.id %}selected{% endif %}>{{ category.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Brand: labelled by shop type -->
+          {% if store_set.shop_type == 'GROCERY' %}
+          <div class="form-field">
+            <label for="brand">Food Brand / Farm Name</label>
+            <input type="text" id="brand" name="brand" value="{{ product.brand }}" placeholder="e.g. Tata, Local Farm">
+          </div>
+          {% elif store_set.shop_type == 'ELECTRONICS' %}
+          <div class="form-field">
+            <label for="brand">Brand *</label>
+            <input type="text" id="brand" name="brand" value="{{ product.brand }}" placeholder="e.g. Samsung, Sony" required>
+          </div>
+          {% else %}
+          <div class="form-field">
+            <label for="brand">Brand *</label>
+            <input type="text" id="brand" name="brand" value="{{ product.brand }}" placeholder="e.g. Samsung, Sony" required>
+          </div>
+          {% endif %}
+
+          <div class="form-field">
+            <label for="sku">SKU</label>
+            <input type="text" id="sku" name="sku" value="{{ product.sku }}" placeholder="e.g. PROD-00123">
+          </div>
+
+          {% if store_set.shop_type == 'GROCERY' %}
+          <div class="form-field">
+            <label for="unit">Weight / Volume</label>
+            <input type="text" id="unit" name="unit" value="{{ product.unit }}" placeholder="e.g. 500g, 1L, 2kg">
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- INVENTORY & PRICING -->
+      <div class="form-section">
+        <div class="form-section-title">
+          <i class="fa-solid fa-coins"></i>
+          <span>Inventory &amp; Pricing</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-field">
+            {% if store_set.shop_type == 'GROCERY' %}
+            <label for="opening_stock">Opening Stock (Total Units/Weight)</label>
+            {% elif store_set.shop_type == 'ELECTRONICS' %}
+            <label for="opening_stock">Opening Stock (Total Units)</label>
+            {% else %}
+            <label for="opening_stock">Opening Stock (Qty)</label>
+            {% endif %}
+            <input type="number" id="opening_stock" name="opening_stock" value="{{ product.opening_stock }}" min="0">
+          </div>
+
+          <div class="form-field">
+            <label for="selling_price">Selling Price ({{ store_set.currency_symbol }})</label>
+            <input type="number" id="selling_price" name="selling_price" value="{{ product.selling_price }}" step="0.01">
+          </div>
+
+          <div class="form-field">
+            <label for="buying_price">Buying / Cost Price ({{ store_set.currency_symbol }})</label>
+            <input type="number" id="buying_price" name="buying_price" value="{{ product.buying_price }}" step="0.01">
+          </div>
+
+          <!-- Type-specific field -->
+          {% if store_set.shop_type == 'ELECTRONICS' %}
+          <div class="form-field">
+            <label for="warranty">Warranty Period</label>
+            <input type="text" id="warranty" name="warranty" value="{{ product.warranty }}" placeholder="e.g. 1 Year">
+          </div>
+          {% elif store_set.shop_type == 'GROCERY' %}
+          <div class="form-field">
+            <label for="warranty">Expiry / Best Before Date</label>
+            <input type="text" id="warranty" name="warranty" value="{{ product.warranty }}" placeholder="e.g. Dec 2026">
+          </div>
+          {% else %}
+          <div class="form-field">
+            <label for="warranty">Additional Info</label>
+            <input type="text" id="warranty" name="warranty" value="{{ product.warranty }}" placeholder="Any extra details">
+          </div>
+          {% endif %}
+
+          <div class="form-field full">
+            <label for="description">Description / Notes</label>
+            <textarea id="description" name="description">{{ product.description }}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-submit">
+          <i class="fa-solid fa-check"></i>
+          <span>Update Product</span>
+        </button>
+        <a href="/products/" class="btn-secondary">Cancel</a>
+      </div>
+
+      <div class="info-text">
+        <i class="fa-solid fa-circle-info"></i> Fields shown are tailored for your <strong>{{ store_set.get_shop_type_display }}</strong> store type.
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
